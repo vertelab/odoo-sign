@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gdpr_consent_form_sign" model="ir.ui.view">
+        <field name="name">gdpr.consent.form.sign</field>
+        <field name="model">gdpr.consent</field>
+        <field name="inherit_id" ref="gdpr_inventory.view_gdpr_consent_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Signature" name="signature">
+                    <group>
+                        <field name="requires_signature"/>
+                        <field name="signature_request_id" readonly="1"/>
+                        <field name="signature_date"/>
+                        <field name="signature_provider"/>
+                    </group>
+                    <group>
+                        <button name="action_sign" type="object"
+                                string="Request Signature" class="btn-primary"
+                                invisible="not requires_signature or state == 'given' or state == 'withdrawn'"/>
+                        <button name="action_withdraw" type="object"
+                                string="Withdraw"
+                                invisible="state == 'withdrawn'"
+                                help="Withdrawal never requires a signature: Article 7(3) requires it to be as easy as giving consent."/>
+                        <field name="signature_filename" invisible="not signature_document"/>
+                        <field name="signature_document" filename="signature_filename"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
